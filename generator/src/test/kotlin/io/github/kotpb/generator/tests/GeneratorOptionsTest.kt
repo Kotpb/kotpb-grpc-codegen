@@ -82,6 +82,22 @@ class GeneratorOptionsTest {
     }
 
     @Test
+    fun `empty proto package and absent java_package emit to root package without leading dot in SERVICE_NAME`() {
+        val req = TestFixtures.rewriteFile(TestFixtures.simpleRequestProto3()) {
+            clearPackage()
+            setOptions(clearedFileOptions(clearJavaPackage = true))
+            getServiceBuilder(0).methodBuilderList.forEach {
+                it.setInputType(".EchoRequest").setOutputType(".EchoResponse")
+            }
+        }
+
+        val response = GeneratorRunner.run(req)
+        assertThat(response.getFile(0).name).isEqualTo("EchoServiceGrpcKt.kt")
+        assertThat(response.getFile(0).content).doesNotContain("\npackage ")
+        assertThat(response.getFile(0).content).contains("SERVICE_NAME: String = \"EchoService\"")
+    }
+
+    @Test
     fun `derives outer class name from filename when java_outer_classname is absent`() {
         val req = TestFixtures.rewriteFile(TestFixtures.simpleRequestProto3()) {
             setOptions(
