@@ -31,4 +31,19 @@ class ServiceDescriptorAccessorTest {
             .findAll(content).count()
         assertThat(companionCount).isEqualTo(2)
     }
+
+    @Test
+    fun `outer object exposes serviceDescriptor and method descriptors with JvmStatic and JvmName`() {
+        assertThat(content).containsPattern(
+            """@JvmStatic\s+public val serviceDescriptor: GrpcServiceDescriptor by lazy"""
+        )
+        assertThat(content).containsPattern(
+            """@JvmStatic\s+@get:JvmName\("getUnaryMethod"\)\s+public val getUnaryMethod:"""
+        )
+    }
+
+    @Test
+    fun `coroutine stub primary constructor emits JvmOverloads`() {
+        assertThat(content).contains("public class EchoServiceCoroutineStub @JvmOverloads constructor(")
+    }
 }
