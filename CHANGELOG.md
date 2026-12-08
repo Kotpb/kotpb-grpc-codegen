@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Kotpb/kotpb-grpc-codegen/compare/v0.3.0...v0.4.0) (2026-12-08)
+
+
+### Features
+
+* Add dual-generator interop suite and Java-caller parity ([#57](https://github.com/Kotpb/kotpb-grpc-codegen/issues/57)) ([776c517](https://github.com/Kotpb/kotpb-grpc-codegen/commit/776c5174189e8adce634081152f1d5315c1d4537))
+
 ## [0.3.0](https://github.com/Kotpb/kotpb-grpc-codegen/compare/v0.2.3...v0.3.0) (2026-11-26)
 
 
