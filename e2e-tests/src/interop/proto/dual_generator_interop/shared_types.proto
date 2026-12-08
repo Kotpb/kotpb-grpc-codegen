@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package dual_generator_shared;
+
+option java_package = "com.example.dual_generator_shared";
+option java_outer_classname = "SharedTypesProto";
+option java_multiple_files = false;
+
+message SharedEnvelope {
+  string label = 1;
+}
+
+message NestedScope {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_SIGNAL = 1;
+  }
+
+  message InnerPayload {
+    string detail = 1;
+    Kind kind = 2;
+  }
+}

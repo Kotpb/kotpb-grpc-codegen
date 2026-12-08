@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package dual_generator_lite_bundled;
+
+option java_package = "com.example.dual_generator_lite_bundled";
+
+message LiteBundledMsg {
+  string note = 1;
+}
+
+service LiteAlphaService {
+  rpc Ping(LiteBundledMsg) returns (LiteBundledMsg);
+}
+
+service LiteBetaService {
+  option deprecated = true;
+  rpc Echo(LiteBundledMsg) returns (LiteBundledMsg);
+}

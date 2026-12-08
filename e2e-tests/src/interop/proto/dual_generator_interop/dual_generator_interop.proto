@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package dual_generator_interop;
+
+import "dual_generator_interop/shared_types.proto";
+import "google/protobuf/descriptor.proto";
+import "google/protobuf/empty.proto";
+
+option java_package = "com.example.dual_generator_interop";
+option java_outer_classname = "DualGeneratorInteropProto";
+option java_multiple_files = true;
+
+extend google.protobuf.ServiceOptions {
+  string interop_service_tag = 51001;
+}
+
+extend google.protobuf.MethodOptions {
+  string interop_method_tag = 51002;
+}
+
+message InteropRequest {
+  string payload = 1;
+  int32 count = 2;
+}
+
+message InteropResponse {
+  string payload = 1;
+  int32 index = 2;
+}
+
+message LocalOuter {
+  message LocalInner {
+    string value = 1;
+  }
+}
+
+service InteropService {
+  option (interop_service_tag) = "interop-svc";
+
+  rpc Unary(InteropRequest) returns (InteropResponse) {
+    option (interop_method_tag) = "unary-tag";
+  }
+
+  rpc SafeUnary(InteropRequest) returns (InteropResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  rpc IdempotentUnary(InteropRequest) returns (InteropResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+
+  rpc ServerStream(InteropRequest) returns (stream InteropResponse);
+  rpc ClientStream(stream InteropRequest) returns (InteropResponse);
+  rpc BidiStream(stream InteropRequest) returns (stream InteropResponse);
+
+  rpc CrossFileNested(dual_generator_shared.NestedScope.InnerPayload) returns (LocalOuter.LocalInner);
+  rpc EmptyPing(google.protobuf.Empty) returns (dual_generator_shared.SharedEnvelope);
+
+  rpc LegacyUnary(InteropRequest) returns (InteropResponse) {
+    option deprecated = true;
+  }
+}

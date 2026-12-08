@@ -1,6 +1,7 @@
 package io.github.kotpb.generator
 
 import com.google.protobuf.DescriptorProtos.MethodOptions.IdempotencyLevel
+import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
@@ -17,10 +18,19 @@ object MethodDescriptorsGenerator {
             val marshaller = if (ctx.config.lite) TypeNames.ProtoLiteUtils else TypeNames.ProtoUtils
             val methodTypeConstant = MemberName(MethodType, kind.name)
 
+            val methodPropertyName = ctx.getMethodPropertyName(method.name)
             val property = PropertySpec.builder(
-                ctx.getMethodPropertyName(method.name),
+                methodPropertyName,
                 TypeNames.MethodDescriptor.parameterizedBy(requestType, responseType),
-            ).delegateLazy {
+            )
+                .addAnnotation(JvmStatic::class)
+                .addAnnotation(
+                    AnnotationSpec.builder(JvmName::class)
+                        .useSiteTarget(AnnotationSpec.UseSiteTarget.GET)
+                        .addMember("%S", methodPropertyName)
+                        .build()
+                )
+                .delegateLazy {
                 addStatement("%T.newBuilder<%T, %T>()", TypeNames.MethodDescriptor, requestType, responseType)
                 addStatement(".setType(%M)", methodTypeConstant)
                 addStatement(
