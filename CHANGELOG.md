@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.4.0](https://github.com/Kotpb/kotpb-grpc-codegen/compare/v0.3.0...v0.4.0) (2026-12-13)
+
+
+### Features
+
+* Add dual-generator interop suite and Java-caller parity ([#57](https://github.com/Kotpb/kotpb-grpc-codegen/issues/57)) ([776c517](https://github.com/Kotpb/kotpb-grpc-codegen/commit/776c5174189e8adce634081152f1d5315c1d4537))
+
+
+### Build & CI
+
+* **deps:** Bump googleapis/release-please-action from 5.0.0 to 5.0.2 in the gh-actions group ([#60](https://github.com/Kotpb/kotpb-grpc-codegen/issues/60)) ([1db5759](https://github.com/Kotpb/kotpb-grpc-codegen/commit/1db575907ecbbb04f886766921ef7557f82cf6c1))
+* **deps:** Bump the gh-actions group across 1 directory with 4 updates ([#55](https://github.com/Kotpb/kotpb-grpc-codegen/issues/55)) ([eff45fc](https://github.com/Kotpb/kotpb-grpc-codegen/commit/eff45fc6555c3589957990a8d3b44936f0d453b9))
+* Use GCS Maven Central mirror in CI ([#59](https://github.com/Kotpb/kotpb-grpc-codegen/issues/59)) ([d96bfac](https://github.com/Kotpb/kotpb-grpc-codegen/commit/d96bfac5c8ac3e8601cbfb6d737e283cc5d83e8b))
+
 ## [0.3.0](https://github.com/Kotpb/kotpb-grpc-codegen/compare/v0.2.3...v0.3.0) (2026-11-26)
 
 
