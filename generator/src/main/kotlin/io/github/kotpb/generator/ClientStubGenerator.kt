@@ -17,6 +17,7 @@ object ClientStubGenerator {
             .addSuperclassConstructorParameter("callOptions")
             .primaryConstructor(
                 FunSpec.constructorBuilder()
+                    .addAnnotation(JvmOverloads::class)
                     .addParameter("channel", TypeNames.Channel)
                     .addParameter(
                         ParameterSpec.builder("callOptions", TypeNames.CallOptions)

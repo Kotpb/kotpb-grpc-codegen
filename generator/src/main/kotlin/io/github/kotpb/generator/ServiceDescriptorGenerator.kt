@@ -7,6 +7,7 @@ object ServiceDescriptorGenerator {
     fun apply(builder: TypeSpec.Builder, ctx: ServiceContext) {
         builder.addProperty(
             PropertySpec.builder("serviceDescriptor", TypeNames.ServiceDescriptor)
+                .addAnnotation(JvmStatic::class)
                 .delegateLazy {
                     addStatement("%T.newBuilder(SERVICE_NAME)", TypeNames.ServiceDescriptor)
                     if (!ctx.config.lite) {

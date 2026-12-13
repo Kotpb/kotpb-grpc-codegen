@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package dual_generator_bundled;
+
+option java_package = "com.example.dual_generator_bundled";
+
+message BundledInterop {
+  string note = 1;
+}
+
+service AlphaService {
+  rpc Echo(BundledInterop) returns (BundledInterop);
+}
+
+service BetaService {
+  option deprecated = true;
+  rpc Ping(BundledInterop) returns (BundledInterop);
+}

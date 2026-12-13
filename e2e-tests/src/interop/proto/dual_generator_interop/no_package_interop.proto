@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option java_package = "com.example.dual_generator_no_package";
+option java_multiple_files = true;
+
+message NoPkgRequest {
+  string value = 1;
+}
+
+message NoPkgResponse {
+  string value = 1;
+}
+
+service NoPackageService {
+  rpc Call(NoPkgRequest) returns (NoPkgResponse);
+}

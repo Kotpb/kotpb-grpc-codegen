@@ -1,0 +1,16 @@
+syntax = "proto2";
+
+package dual_generator_proto2;
+
+option java_package = "com.example.dual_generator_proto2";
+option java_outer_classname = "Proto2InteropProto";
+
+message Proto2Record {
+  required string name = 1;
+  optional int32 weight = 2 [default = 7];
+}
+
+service Proto2InteropService {
+  rpc CheckRecord(Proto2Record) returns (Proto2Record);
+  rpc StreamRecords(Proto2Record) returns (stream Proto2Record);
+}

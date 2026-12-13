@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package dual_generator_lite_pkg_only;
+
+option java_multiple_files = true;
+
+message LitePkgOnlyMsg {
+  string value = 1;
+}
+
+service LitePkgOnlyService {
+  rpc Echo(LitePkgOnlyMsg) returns (LitePkgOnlyMsg);
+}

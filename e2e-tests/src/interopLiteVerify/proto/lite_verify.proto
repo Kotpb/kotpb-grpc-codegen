@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package dual_generator_lite_verify;
+
+option java_package = "com.example.dual_generator_lite_verify";
+option java_multiple_files = true;
+
+message LitePayload {
+  string value = 1;
+}
+
+service LiteVerifyService {
+  rpc Unary(LitePayload) returns (LitePayload) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc ServerStream(LitePayload) returns (stream LitePayload);
+  rpc ClientStream(stream LitePayload) returns (LitePayload);
+  rpc BidiStream(stream LitePayload) returns (stream LitePayload) {
+    option deprecated = true;
+  }
+}
